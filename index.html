@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hemit Soluções — Gestão fiscal e operacional</title>
+  <meta name="description" content="Gestão empresarial em uma única plataforma: NFS-e, Ordens de Serviço, Estoque e Financeiro, com ferramentas para acompanhar a transição tributária." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#05080F',
+              900: '#070B14',
+              800: '#0C1220',
+              700: '#131B2E',
+            },
+            cobalt: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+            },
+            emeraldaccent: '#10B981',
+          },
+          boxShadow: {
+            'ambient': '0 1px 2px rgba(15,23,42,0.04), 0 8px 24px -6px rgba(15,23,42,0.06), 0 24px 48px -12px rgba(15,23,42,0.05)',
+            'card': '0 1px 1px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.04)',
+            'card-hover': '0 1px 2px rgba(15,23,42,0.04), 0 12px 32px -6px rgba(15,23,42,0.09)',
+            'obsidian-glow': '0 0 0 1px rgba(37,99,235,0.28), 0 24px 60px -16px rgba(37,99,235,0.28)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --border-light: rgba(15, 23, 42, 0.08);
+      --border-dark: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a, button, input { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid rgba(37, 99, 235, 0.65); outline-offset: 3px; }
+    ::selection { background: #DBEAFE; color: #0F172A; }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hairline-light {
+      border: 1px solid var(--border-light);
+    }
+
+    .hairline-dark {
+      border: 1px solid var(--border-dark);
+    }
+
+    /* Subtle editorial dot grid */
+    .hero-bg-grid {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 70%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 70%, transparent 100%);
+    }
+
+    /* Obsidian subtle mesh */
+    .obsidian-surface {
+      background-color: #070B14;
+      background-image:
+        radial-gradient(600px circle at 15% 10%, rgba(37, 99, 235, 0.14), transparent 60%),
+        radial-gradient(500px circle at 85% 85%, rgba(16, 185, 129, 0.10), transparent 60%);
+    }
+
+    /* Glass navbar */
+    .nav-glass {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].h2-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+    input[type="range"].h2-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 3px solid #2563EB;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].h2-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].h2-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 3px solid #2563EB;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FAQ Accordion */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item[data-open="true"] .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-chevron {
+      transition: transform 0.28s ease;
+    }
+
+    /* Live pulse */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.9); }
+    }
+    .pulse-dot {
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden selection:bg-cobalt-600 selection:text-white">
+
+  <!-- ========================================================= -->
+  <!-- 1. NAVBAR FLUTUANTE (GLASSMORPHISM)                       -->
+  <!-- ========================================================= -->
+  <header class="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto nav-glass rounded-2xl sm:rounded-full px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Logo Emit -->
+      <a href="#" aria-label="Hemit Soluções — início" class="flex items-center shrink-0">
+        <img src="assets/logo-emit2.png" alt="Hemit Soluções" class="block h-8 w-auto max-w-[120px] object-contain" />
+      </a>
+
+      <!-- Links Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-slate-600">
+        <a href="#modulos" class="hover:text-slate-950 transition-colors">Módulos</a>
+        <a href="#reforma-2027" class="hover:text-slate-950 transition-colors flex items-center gap-1.5">
+          Reforma 2027
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        </a>
+        <a href="#planos" class="hover:text-slate-950 transition-colors">Planos</a>
+        <a href="#faq" class="hover:text-slate-950 transition-colors">FAQ</a>
+      </nav>
+
+      <!-- CTAs Desktop -->
+      <div class="hidden md:flex items-center gap-2">
+        <button onclick="openModal('Entrar na Plataforma')" class="px-3.5 py-1.5 text-[13px] font-medium text-slate-700 hover:text-slate-950 rounded-full hover:bg-slate-900/5 transition-colors">
+          Entrar
+        </button>
+        <button onclick="openModal('Teste Grátis 14 dias')" class="px-4 py-1.5 text-[13px] font-semibold text-white bg-obsidian-900 hover:bg-cobalt-600 rounded-full transition-colors shadow-sm">
+          Começar grátis
+        </button>
+      </div>
+
+      <!-- Menu Mobile -->
+      <button id="mobileBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden p-2 rounded-full text-slate-700 hover:bg-slate-900/5 transition-colors">
+        <svg id="iconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+        </svg>
+        <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Dropdown Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 bg-white/95 backdrop-blur-xl rounded-2xl hairline-light p-4 shadow-ambient">
+      <div class="flex flex-col space-y-1 text-sm font-medium text-slate-700">
+        <a href="#modulos" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-slate-100">Módulos</a>
+        <a href="#reforma-2027" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-slate-100 flex items-center justify-between">
+          Reforma 2027
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">IBS &amp; CBS</span>
+        </a>
+        <a href="#planos" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-slate-100">Planos</a>
+        <a href="#faq" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-slate-100">FAQ</a>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-slate-100">
+        <button onclick="openModal('Entrar na Plataforma')" class="py-2.5 rounded-full text-sm font-medium text-slate-800 bg-slate-100">Entrar</button>
+        <button onclick="openModal('Teste Grátis 14 dias')" class="py-2.5 rounded-full text-sm font-semibold text-white bg-obsidian-900">Começar grátis</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 2. HERO EDITORIAL DE ALTO IMPACTO                         -->
+  <!-- ========================================================= -->
+  <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 bg-white overflow-hidden">
+    <!-- Subtle grid & ambient wash -->
+    <div class="pointer-events-none absolute inset-0 hero-bg-grid"></div>
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-gradient-to-tr from-cobalt-500/10 via-sky-300/10 to-emerald-400/10 blur-3xl rounded-full"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-4xl mx-auto reveal">
+        <!-- Badge sutil -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 hairline-light text-xs font-medium text-slate-700 mb-7 shadow-card">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+          <span>Atualizado para a Reforma Tributária 2027</span>
+          <span class="text-slate-300">|</span>
+          <span class="text-cobalt-600 font-semibold">IBS &amp; CBS</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-[68px] font-bold text-slate-950 leading-[1.04] tracking-[-0.045em] mb-6">
+          Gestão fiscal e operacional <span class="font-medium text-slate-400">com</span> máxima precisão.
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-9">
+          Emita NFS-e em segundos, gerencie Ordens de Serviço, Estoque e Financeiro em uma única plataforma — com cálculo automático dos novos tributos de 2027.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-16">
+          <button onclick="openModal('Teste Grátis 14 dias')" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-obsidian-900 hover:bg-cobalt-600 text-white text-sm font-semibold shadow-card hover:shadow-card-hover transition-all flex items-center justify-center gap-2">
+            Testar gratuitamente
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+          <a href="#reforma-2027" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-800 hairline-light text-sm font-semibold shadow-card transition-all flex items-center justify-center gap-2">
+            Ver simulador 2027
+          </a>
+        </div>
+      </div>
+
+      <!-- Mockup Interativo Flutuante (Dashboard Emit OS v2027) -->
+      <div class="relative max-w-5xl mx-auto reveal">
+        <div class="rounded-3xl bg-white/80 backdrop-blur-xl hairline-light p-2 sm:p-3 shadow-ambient">
+          <div class="rounded-2xl bg-[#F8FAFC] hairline-light overflow-hidden">
+            <!-- Top bar do app -->
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3 bg-white border-b border-slate-200/70">
+              <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>
+                </div>
+                <span class="hidden sm:inline-block text-xs font-medium text-slate-400 pl-2 border-l border-slate-200">
+                  Hemit OS <span class="text-slate-600 font-semibold">v2027.4</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-emerald-700">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span>
+                  CBS/IBS Calculado
+                </span>
+              </div>
+            </div>
+
+            <!-- Conteúdo do Dashboard -->
+            <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <!-- Coluna Esquerda: KPIs + Gráfico -->
+              <div class="lg:col-span-8 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="bg-white rounded-xl p-4 hairline-light shadow-card">
+                    <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Faturamento</span>
+                    <div class="font-display text-2xl font-bold text-slate-950 tabular-nums mt-1">R$ 128.450</div>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 mt-1">
+                      ↑ 21,4% este mês
+                    </span>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 hairline-light shadow-card">
+                    <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">NFS-e Hoje</span>
+                    <div class="font-display text-2xl font-bold text-slate-950 tabular-nums mt-1">64 notas</div>
+                    <span class="text-[11px] text-slate-500 mt-1 block">0 rejeições • Padrão Nac.</span>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 hairline-light shadow-card">
+                    <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">OS Concluídas</span>
+                    <div class="font-display text-2xl font-bold text-slate-950 tabular-nums mt-1">92%</div>
+                    <span class="text-[11px] text-cobalt-600 font-medium mt-1 block">48 faturadas em 1 clique</span>
+                  </div>
+                </div>
+
+                <!-- Gráfico de Barras Minimalista -->
+                <div class="bg-white rounded-xl p-5 hairline-light shadow-card">
+                  <div class="flex items-center justify-between mb-5">
+                    <div>
+                      <h3 class="text-sm font-semibold text-slate-900">Receita &amp; Emissão Fiscal</h3>
+                      <p class="text-[11px] text-slate-400">Últimos 7 meses • Valores líquidos</p>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full tabular-nums">
+                      Média R$ 112k
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-7 gap-2.5 sm:gap-4 items-end h-32">
+                    <div class="flex flex-col items-center gap-2 h-full justify-end">
+                      <div class="w-full rounded-t-md bg-slate-100 h-[48%]"></div>
+                      <span class="text-[10px] text-slate-400 font-medium">Jun</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 h-full justify-end">
+                      <div class="w-full rounded-t-md bg-slate-200/80 h-[62%]"></div>
+                      <span class="text-[10px] text-slate-400 font-medium">Jul</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 h-full justify-end">
+                      <div class="w-full rounded-t-md bg-slate-200/80 h-[55%]"></div>
+                      <span class="text-[10px] text-slate-400 font-medium">Ago</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 h-full justify-end">
+                      <div class="w-full rounded-t-md bg-slate-300/70 h-[74%]"></div>
+                      <span class="text-[10px] text-slate-400 font-medium">Set</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 h-full justify-end">
+                      <div class="w-full rounded-t-md bg-cobalt-500/80 h-[81%]"></div>
+                      <span class="text-[10px] text-slate-400 font-medium">Out</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 h-full justify-end">
+                      <div class="w-full rounded-t-md bg-cobalt-600/90 h-[88%]"></div>
+                      <span class="text-[10px] text-slate-400 font-medium">Nov</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 h-full justify-end">
+                      <div class="w-full rounded-t-md bg-obsidian-900 h-[98%] relative">
+                        <span class="hidden sm:block absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-slate-900 tabular-nums">128k</span>
+                      </div>
+                      <span class="text-[10px] text-slate-900 font-bold">Dez</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Coluna Direita: Nota Fiscal sendo validada em tempo real -->
+              <div class="lg:col-span-4 bg-obsidian-900 rounded-xl p-5 text-white flex flex-col justify-between shadow-lg">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Validação em tempo real</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                  </div>
+                  <div class="rounded-lg bg-white/5 hairline-dark p-3.5 mb-4">
+                    <div class="flex items-center justify-between text-xs mb-1">
+                      <span class="font-semibold text-white">NFS-e #004821</span>
+                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">Autorizada</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Horizonte Engenharia Ltda</p>
+                  </div>
+                  <div class="space-y-2.5 text-xs tabular-nums">
+                    <div class="flex justify-between text-slate-300">
+                      <span>Valor do Serviço</span>
+                      <span class="font-semibold text-white">R$ 8.500,00</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                      <span>CBS Federal (0,9%)</span>
+                      <span>R$ 76,50</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                      <span>IBS Est./Mun. (0,1%)</span>
+                      <span>R$ 8,50</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400 pb-2.5 border-b border-white/10">
+                      <span>ISS Transição (3,0%)</span>
+                      <span>R$ 255,00</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-0.5">
+                      <span class="text-slate-300 font-medium">Líquido Estimado</span>
+                      <span class="font-display font-bold text-base text-emerald-400">R$ 8.160,00</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>XML Nacional v2.0</span>
+                  <span class="text-white font-medium">DANFSE pronto ✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Faixa de Confiança Discreta -->
+      <div class="mt-14 pt-10 border-t border-slate-200/70 grid grid-cols-2 md:grid-cols-4 gap-6 text-center reveal">
+        <div>
+          <div class="font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums">+12.400</div>
+          <div class="text-xs text-slate-500 mt-1">empresas ativas no Brasil</div>
+        </div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums">99,98%</div>
+          <div class="text-xs text-slate-500 mt-1">uptime em nuvem</div>
+        </div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums">+4,2M</div>
+          <div class="text-xs text-slate-500 mt-1">notas fiscais emitidas</div>
+        </div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl font-bold text-slate-950 tabular-nums">&lt; 5 min</div>
+          <div class="text-xs text-slate-500 mt-1">tempo médio de suporte</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. BENTO GRID DE MÓDULOS (ASSIMÉTRICO & ELEGANTE)         -->
+  <!-- ========================================================= -->
+  <section id="modulos" class="py-24 sm:py-32 bg-[#F8FAFC] border-t border-slate-200/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div class="max-w-xl">
+          <span class="text-xs font-semibold uppercase tracking-widest text-cobalt-600">Arquitetura Integrada</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-950 mt-2">
+            Quatro módulos essenciais. Um único fluxo sem atrito.
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-600 max-w-sm">
+          Cada Ordem de Serviço atualiza o estoque, alimenta o financeiro e emite a NFS-e automaticamente.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- Card Grande: NFS-e em 1 clique -->
+        <div class="md:col-span-7 bg-white rounded-3xl hairline-light p-7 sm:p-9 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between reveal">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-cobalt-50 text-cobalt-600 flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-slate-950 mb-2">Emissão de NFS-e em 1 clique</h3>
+            <p class="text-sm text-slate-600 leading-relaxed max-w-md mb-7">
+              Integração nativa com o Padrão Nacional e prefeituras. Alíquotas, retenções e tags IBS/CBS preenchidas automaticamente, sem risco de rejeição.
+            </p>
+          </div>
+          <!-- Mini Preview XML/DANFSE -->
+          <div class="rounded-2xl bg-[#F8FAFC] hairline-light p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white hairline-light flex items-center justify-center text-emerald-600 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-slate-900">DANFSE #4821 • Autorizada</div>
+                <div class="text-[11px] text-slate-500">XML assinado com Certificado A1 • Enviado por e-mail</div>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white hairline-light text-slate-700 self-start sm:self-center">
+              Baixar PDF/XML
+            </span>
+          </div>
+        </div>
+
+        <!-- Card Médio: Ordem de Serviço (OS) -->
+        <div class="md:col-span-5 bg-white rounded-3xl hairline-light p-7 sm:p-8 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between reveal">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-950 mb-2">Ordem de Serviço Inteligente</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Do orçamento à assinatura digital no celular do cliente, com status em tempo real e conversão direta em nota fiscal.
+            </p>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#F8FAFC] hairline-light">
+              <span class="font-medium text-slate-700">Checklist técnico</span>
+              <span class="text-emerald-600 font-semibold">Concluído</span>
+            </div>
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#F8FAFC] hairline-light">
+              <span class="font-medium text-slate-700">Assinatura digital</span>
+              <span class="text-cobalt-600 font-semibold">Coletada</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Médio: Estoque & Peças -->
+        <div class="md:col-span-5 bg-white rounded-3xl hairline-light p-7 sm:p-8 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between reveal">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-950 mb-2">Estoque &amp; Peças</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Entrada rápida via XML, controle de lotes, alertas de reposição mínima e baixa automática ao concluir uma OS.
+            </p>
+          </div>
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-xs">
+            <span class="font-medium text-amber-900">Alerta de reposição mínima</span>
+            <span class="font-bold text-amber-700 tabular-nums">3 itens</span>
+          </div>
+        </div>
+
+        <!-- Card Largo: Financeiro Integrado -->
+        <div class="md:col-span-7 bg-white rounded-3xl hairline-light p-7 sm:p-9 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between reveal">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-slate-950 mb-2">Financeiro Integrado</h3>
+            <p class="text-sm text-slate-600 leading-relaxed max-w-lg mb-7">
+              Fluxo de caixa em tempo real, conciliação bancária OFX, emissão de boletos e Pix com QR Code e DRE gerencial pronto para decisão.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-xl bg-[#F8FAFC] hairline-light py-3 px-2">
+              <div class="text-[11px] text-slate-500">A receber (30d)</div>
+              <div class="font-display font-bold text-slate-900 text-sm sm:text-base tabular-nums mt-0.5">R$ 64.200</div>
+            </div>
+            <div class="rounded-xl bg-[#F8FAFC] hairline-light py-3 px-2">
+              <div class="text-[11px] text-slate-500">Inadimplência</div>
+              <div class="font-display font-bold text-emerald-600 text-sm sm:text-base tabular-nums mt-0.5">0,8%</div>
+            </div>
+            <div class="rounded-xl bg-[#F8FAFC] hairline-light py-3 px-2">
+              <div class="text-[11px] text-slate-500">Margem Líq.</div>
+              <div class="font-display font-bold text-slate-900 text-sm sm:text-base tabular-nums mt-0.5">34,2%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. SEÇÃO OBSIDIAN — REFORMA 2027 & SIMULADOR INTERATIVO   -->
+  <!-- ========================================================= -->
+  <section id="reforma-2027" class="obsidian-surface text-white py-24 sm:py-32 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <!-- Explicação Visual -->
+        <div class="lg:col-span-5 reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 hairline-dark text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Reforma Tributária 2026–2027
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight mb-5">
+            Preparado para a transição de <span class="text-cobalt-500">CBS</span>, <span class="text-emerald-400">IBS</span> e ISS.
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+            O motor fiscal da Hemit Soluções acompanha as atualizações do sistema em segundo plano. Compare ao lado o cenário atual com uma projeção ilustrativa e planeje com mais clareza.
+          </p>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-3.5 pb-4 border-b border-white/10">
+              <span class="font-display text-xs font-bold text-slate-400 mt-0.5">01</span>
+              <div>
+                <h4 class="text-sm font-semibold text-white">Cálculo automático no XML Nacional</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Destaque transparente de CBS e IBS sem trabalho manual.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5 pb-4 border-b border-white/10">
+              <span class="font-display text-xs font-bold text-slate-400 mt-0.5">02</span>
+              <div>
+                <h4 class="text-sm font-semibold text-white">Pronto para Split Payment</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Estrutura financeira compatível com a liquidação automática.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+              <span class="font-display text-xs font-bold text-slate-400 mt-0.5">03</span>
+              <div>
+                <h4 class="text-sm font-semibold text-white">Enquadramento NBS inteligente</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Classificação correta de serviços por categoria e município.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulador Comparativo em Tempo Real -->
+        <div class="lg:col-span-7 reveal">
+          <div class="rounded-3xl bg-obsidian-800/90 hairline-dark p-6 sm:p-8 shadow-obsidian-glow backdrop-blur-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-white/10">
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Simulador Tributário 2027</h3>
+                <p class="text-xs text-slate-400">Comparativo em tempo real: Atual vs. Projeção 2027</p>
+              </div>
+              <span class="self-start sm:self-center px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-semibold">
+                Cálculo instantâneo
+              </span>
+            </div>
+
+            <!-- Controles: Valor + Slider -->
+            <div class="mb-6">
+              <div class="flex items-center justify-between mb-2">
+                <label for="simInput" class="text-xs font-medium text-slate-300">Valor do Serviço</label>
+                <div class="flex items-center gap-1 font-display text-xl font-bold text-white tabular-nums">
+                  <span class="text-slate-400 text-sm">R$</span>
+                  <input
+                    id="simInput"
+                    type="number"
+                    min="1000"
+                    max="100000"
+                    step="500"
+                    value="15000"
+                    class="w-28 text-right bg-transparent border-b border-white/20 focus:border-cobalt-500 focus:outline-none tabular-nums"
+                  />
+                </div>
+              </div>
+              <input id="simSlider" type="range" min="1000" max="100000" step="500" value="15000" class="h2-slider" />
+              <div class="flex justify-between text-[10px] text-slate-500 tabular-nums mt-1.5">
+                <span>R$ 1.000</span>
+                <span>R$ 50.000</span>
+                <span>R$ 100.000</span>
+              </div>
+            </div>
+
+            <!-- Seletor de Categoria -->
+            <div class="mb-7">
+              <label class="block text-xs font-medium text-slate-300 mb-2">Categoria / Regime</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="catSelector">
+                <button data-cat="geral" class="cat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white text-obsidian-950 transition-all">Serviços Gerais</button>
+                <button data-cat="tech" class="cat-btn px-3 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 hover:bg-white/10 hairline-dark transition-all">Tecnologia</button>
+                <button data-cat="saude" class="cat-btn px-3 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 hover:bg-white/10 hairline-dark transition-all">Saúde / Educ.</button>
+                <button data-cat="obra" class="cat-btn px-3 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 hover:bg-white/10 hairline-dark transition-all">Construção</button>
+              </div>
+            </div>
+
+            <!-- Cards Comparativos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <!-- Atual -->
+              <div class="rounded-2xl bg-white/[0.03] hairline-dark p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-medium text-slate-400">Cenário Atual</span>
+                  <span id="atualAliq" class="text-[11px] font-semibold text-slate-300 tabular-nums">8,65%</span>
+                </div>
+                <div class="text-xs text-slate-400 mb-1">Tributos (ISS + PIS/COFINS)</div>
+                <div id="atualTrib" class="font-display text-xl font-bold text-slate-200 tabular-nums">R$ 1.297,50</div>
+                <div class="mt-3 pt-3 border-t border-white/10 flex justify-between text-xs">
+                  <span class="text-slate-400">Valor líquido</span>
+                  <span id="atualLiq" class="font-semibold text-white tabular-nums">R$ 13.702,50</span>
+                </div>
+              </div>
+
+              <!-- Projeção 2027 -->
+              <div class="rounded-2xl bg-cobalt-600/15 border border-cobalt-500/40 p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold text-cobalt-100">Projeção 2027</span>
+                  <span id="projAliq" class="text-[11px] font-bold text-emerald-400 tabular-nums">4,00%</span>
+                </div>
+                <div class="text-xs text-slate-300 mb-1">CBS + IBS + ISS Transição</div>
+                <div id="projTrib" class="font-display text-xl font-bold text-white tabular-nums">R$ 600,00</div>
+                <div class="mt-3 pt-3 border-t border-white/10 flex justify-between text-xs">
+                  <span class="text-slate-300">Valor líquido</span>
+                  <span id="projLiq" class="font-bold text-emerald-400 tabular-nums">R$ 14.400,00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barra de Distribuição Visual Proporcional -->
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400 mb-2">
+                <span>Distribuição proporcional na nota (2027)</span>
+                <span id="diffLabel" class="text-emerald-400 font-semibold tabular-nums">96,0% líquido</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden flex">
+                <div id="barLiq" class="h-full bg-emerald-500 transition-all duration-300" style="width: 96%;"></div>
+                <div id="barCbs" class="h-full bg-cobalt-500 transition-all duration-300" style="width: 0.9%;"></div>
+                <div id="barIbs" class="h-full bg-sky-400 transition-all duration-300" style="width: 0.1%;"></div>
+                <div id="barIss" class="h-full bg-amber-400 transition-all duration-300" style="width: 3%;"></div>
+              </div>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2.5 text-[10px] text-slate-400">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Líquido</span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cobalt-500"></span>CBS Federal</span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span>IBS Est./Mun.</span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>ISS Transição</span>
+              </div>
+            </div>
+
+            <p class="text-[10px] text-slate-500 mt-5 leading-relaxed">
+              * Simulação ilustrativa baseada nas alíquotas de referência da fase de transição. Valores reais variam conforme regime tributário e município.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 5. PLANOS & PREÇOS ELEGANTES                              -->
+  <!-- ========================================================= -->
+  <section id="planos" class="py-24 sm:py-32 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-cobalt-600">Preços Transparentes</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-950 mt-2 mb-4">
+          Planos que acompanham o seu crescimento
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mb-8">
+          Atualização fiscal 2027 inclusa em todos os planos. Sem taxa de implantação.
+        </p>
+
+        <!-- Toggle Mensal / Anual -->
+        <div class="inline-flex items-center p-1 rounded-full bg-slate-100 hairline-light">
+          <button id="toggleMensal" class="px-5 py-2 rounded-full text-xs font-semibold bg-white text-slate-950 shadow-sm transition-all">Mensal</button>
+          <button id="toggleAnual" class="px-5 py-2 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-950 transition-all flex items-center gap-1.5">
+            Anual
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">-20%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
+        <!-- Essencial -->
+        <div class="rounded-3xl bg-[#F8FAFC] hairline-light p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-lg font-bold text-slate-950">Essencial</h3>
+            <p class="text-xs text-slate-500 mt-1">Para prestadores e MEIs que precisam de agilidade fiscal.</p>
+            <div class="my-6 flex items-baseline gap-1">
+              <span class="text-sm font-medium text-slate-500">R$</span>
+              <span class="price-num font-display text-4xl font-bold text-slate-950 tabular-nums" data-m="99" data-a="79">99</span>
+              <span class="text-xs text-slate-500">/mês</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600 mb-8">
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> NFS-e ilimitada</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Reforma 2027 (IBS/CBS)</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Financeiro básico</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Até 2 usuários</li>
+            </ul>
+          </div>
+          <button onclick="openModal('Plano Essencial')" class="w-full py-3 rounded-full bg-white hairline-light text-slate-900 text-sm font-semibold hover:bg-slate-100 transition-colors">
+            Começar agora
+          </button>
+        </div>
+
+        <!-- Profissional (Destaque) -->
+        <div class="relative rounded-3xl bg-obsidian-900 text-white p-8 flex flex-col justify-between shadow-obsidian-glow lg:-translate-y-2">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-cobalt-600 text-white text-[11px] font-semibold tracking-wide shadow-sm">
+            Mais escolhido
+          </div>
+          <div>
+            <h3 class="font-display text-lg font-bold text-white">Profissional</h3>
+            <p class="text-xs text-slate-400 mt-1">Operação completa com OS, Estoque, Financeiro e DRE.</p>
+            <div class="my-6 flex items-baseline gap-1">
+              <span class="text-sm font-medium text-slate-400">R$</span>
+              <span class="price-num font-display text-4xl font-bold text-white tabular-nums" data-m="189" data-a="149">189</span>
+              <span class="text-xs text-slate-400">/mês</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-300 mb-8">
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Tudo do plano Essencial</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Ordens de Serviço completas</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Estoque + entrada via XML</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Boletos, Pix, OFX e DRE</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Até 10 usuários</li>
+            </ul>
+          </div>
+          <button onclick="openModal('Plano Profissional')" class="w-full py-3 rounded-full bg-cobalt-600 hover:bg-cobalt-500 text-white text-sm font-semibold transition-colors">
+            Testar 14 dias grátis
+          </button>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="rounded-3xl bg-[#F8FAFC] hairline-light p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-lg font-bold text-slate-950">Enterprise</h3>
+            <p class="text-xs text-slate-500 mt-1">Para operações multi-filiais, API aberta e alto volume.</p>
+            <div class="my-6 flex items-baseline gap-1">
+              <span class="text-sm font-medium text-slate-500">R$</span>
+              <span class="price-num font-display text-4xl font-bold text-slate-950 tabular-nums" data-m="349" data-a="279">349</span>
+              <span class="text-xs text-slate-500">/mês</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600 mb-8">
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Tudo do plano Profissional</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Multi-empresas e filiais</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> API &amp; Webhooks dedicados</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Usuários ilimitados</li>
+            </ul>
+          </div>
+          <button onclick="openModal('Plano Enterprise')" class="w-full py-3 rounded-full bg-white hairline-light text-slate-900 text-sm font-semibold hover:bg-slate-100 transition-colors">
+            Falar com especialista
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 6. DEPOIMENTOS MINIMALISTAS & FAQ                         -->
+  <!-- ========================================================= -->
+  <section class="py-20 bg-[#F8FAFC] border-t border-slate-200/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
+        <figure class="bg-white rounded-2xl hairline-light p-6 shadow-card">
+          <div class="text-amber-400 text-xs tracking-widest mb-3">★★★★★</div>
+          <blockquote class="text-sm text-slate-700 leading-relaxed mb-5">
+            "Reduzimos o fechamento mensal de dois dias para menos de uma hora. A emissão de NFS-e a partir da OS é simplesmente impecável."
+          </blockquote>
+          <figcaption class="text-xs">
+            <div class="font-semibold text-slate-950">Ricardo Camargo</div>
+            <div class="text-slate-500">Diretor • TechFix Soluções</div>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-2xl hairline-light p-6 shadow-card">
+          <div class="text-amber-400 text-xs tracking-widest mb-3">★★★★★</div>
+          <blockquote class="text-sm text-slate-700 leading-relaxed mb-5">
+            "O controle de estoque com baixa automática acabou com furos de inventário. A interface é rápida e muito agradável de usar no dia a dia."
+          </blockquote>
+          <figcaption class="text-xs">
+            <div class="font-semibold text-slate-950">Marcelo Almeida</div>
+            <div class="text-slate-500">Sócio • Prime Auto Center</div>
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-2xl hairline-light p-6 shadow-card">
+          <div class="text-amber-400 text-xs tracking-widest mb-3">★★★★★</div>
+          <blockquote class="text-sm text-slate-700 leading-relaxed mb-5">
+            "Ter um simulador claro da transição 2027 direto no ERP nos deu previsibilidade real para renegociar contratos com segurança."
+          </blockquote>
+          <figcaption class="text-xs">
+            <div class="font-semibold text-slate-950">Fernanda Lima</div>
+            <div class="text-slate-500">CFO • Lima &amp; Associados</div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="py-24 bg-[#F8FAFC]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-12">
+        <span class="text-xs font-semibold uppercase tracking-widest text-cobalt-600">FAQ</span>
+        <h2 class="font-display text-3xl font-bold text-slate-950 mt-2">Perguntas frequentes</h2>
+      </div>
+
+      <div class="divide-y divide-slate-200/80 border-y border-slate-200/80">
+        <div class="faq-item" data-open="true">
+          <button class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left">
+            <span class="text-sm sm:text-base font-semibold text-slate-900">Como a Hemit acompanha as mudanças tributárias?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner pb-5 text-sm text-slate-600 leading-relaxed">
+              Todas as atualizações do layout XML Nacional, alíquotas de referência da CBS e IBS e campos de transição são aplicadas automaticamente em nuvem, sem custo adicional.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-open="false">
+          <button class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left">
+            <span class="text-sm sm:text-base font-semibold text-slate-900">É compatível com Certificado Digital A1 e A3?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner pb-5 text-sm text-slate-600 leading-relaxed">
+              Sim. Com o Certificado A1 em nuvem você emite notas de qualquer dispositivo, inclusive pelo celular. Também oferecemos suporte ao A3 em desktops.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-open="false">
+          <button class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left">
+            <span class="text-sm sm:text-base font-semibold text-slate-900">Posso migrar meus dados de outro sistema?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner pb-5 text-sm text-slate-600 leading-relaxed">
+              Sim, importamos clientes, serviços, estoque e histórico de XMLs de forma assistida pela nossa equipe sem cobrar taxa de implantação.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-open="false">
+          <button class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left">
+            <span class="text-sm sm:text-base font-semibold text-slate-900">Existe fidelidade ou multa de cancelamento?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner pb-5 text-sm text-slate-600 leading-relaxed">
+              Não. Nos planos mensais você pode cancelar quando quiser, sem burocracia, com exportação integral dos seus dados e XMLs.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 7. CTA FINAL & RODAPÉ CORPORATIVO                         -->
+  <!-- ========================================================= -->
+  <section class="obsidian-surface text-white py-20 sm:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center reveal">
+      <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">
+        Pronto para operar no padrão 2027?
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
+        Inicie seu teste gratuito de 14 dias sem cartão de crédito e descubra uma gestão mais precisa, limpa e rápida.
+      </p>
+      <button onclick="openModal('Teste Grátis 14 dias')" class="px-8 py-3.5 rounded-full bg-white text-obsidian-950 font-semibold text-sm hover:bg-slate-100 transition-colors shadow-lg">
+        Começar teste de 14 dias
+      </button>
+    </div>
+  </section>
+
+  <footer class="bg-obsidian-950 text-slate-400 py-14 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/5">
+        <div>
+          <div class="inline-flex items-center rounded-xl bg-white px-3 py-2 mb-3 shadow-sm">
+            <img src="assets/logo-emit.png" alt="Hemit Soluções" class="block w-[125px] h-auto object-contain" />
+          </div>
+          <p class="text-xs leading-relaxed text-slate-500">
+            ERP em nuvem para NFS-e, Ordens de Serviço, Estoque e Financeiro com motor fiscal preparado para 2027.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-3">Produto</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#modulos" class="hover:text-white transition-colors">Módulos</a></li>
+            <li><a href="#reforma-2027" class="hover:text-white transition-colors">Simulador 2027</a></li>
+            <li><a href="#planos" class="hover:text-white transition-colors">Planos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-3">Empresa</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#faq" class="hover:text-white transition-colors">Perguntas Frequentes</a></li>
+            <li><button onclick="openModal('Contato Comercial')" class="hover:text-white transition-colors">Fale com vendas</button></li>
+            <li><span class="text-slate-500">contato@h2solucoes.com.br</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wider mb-3">Conformidade</h4>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 hairline-dark text-[11px] font-semibold text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Pronto para 2027 • LGPD
+          </div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span>© 2026 Hemit Soluções. Todos os direitos reservados.</span>
+        <span>Emissão Fiscal &amp; Gestão Empresarial</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- 8. MODAL DE TESTE GRÁTIS                                  -->
+  <!-- ========================================================= -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/60 backdrop-blur-sm">
+    <div class="relative w-full max-w-md rounded-3xl bg-white p-7 sm:p-8 shadow-ambient hairline-light">
+      <button onclick="closeModal()" aria-label="Fechar" class="absolute top-5 right-5 p-1.5 rounded-full text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+
+      <div id="modalFormBox">
+        <span id="modalContext" class="inline-block text-[11px] font-semibold uppercase tracking-wider text-cobalt-600 mb-2">Teste Grátis 14 dias</span>
+        <h3 class="font-display text-2xl font-bold text-slate-950 mb-1">Crie sua conta na Hemit</h3>
+        <p class="text-xs text-slate-500 mb-6">Sem cartão de crédito. Ativação imediata com suporte assistido.</p>
+
+        <form id="leadForm" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Nome completo</label>
+            <input type="text" required placeholder="Seu nome" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] hairline-light text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Empresa</label>
+            <input type="text" required placeholder="Nome da empresa" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] hairline-light text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">E-mail corporativo</label>
+            <input type="email" required placeholder="nome@empresa.com.br" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] hairline-light text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">WhatsApp</label>
+            <input type="tel" required placeholder="(27) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] hairline-light text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600" />
+          </div>
+          <button type="submit" class="w-full mt-2 py-3 rounded-full bg-obsidian-900 hover:bg-cobalt-600 text-white text-sm font-semibold transition-colors">
+            Liberar acesso gratuito
+          </button>
+        </form>
+      </div>
+
+      <div id="modalSuccessBox" class="hidden text-center py-6">
+        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-950 mb-2">Solicitação confirmada</h3>
+        <p class="text-sm text-slate-600 mb-6">Nossa equipe enviará os detalhes de acesso para o seu e-mail e WhatsApp em instantes.</p>
+        <button onclick="closeModal()" class="px-6 py-2.5 rounded-full bg-obsidian-900 text-white text-xs font-semibold">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT                                                -->
+  <!-- ========================================================= -->
+  <script>
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
+
+    mobileBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', hidden);
+      iconClose.classList.toggle('hidden', !hidden);
+      mobileBtn.setAttribute('aria-expanded', String(hidden));
+      mobileBtn.setAttribute('aria-label', hidden ? 'Fechar menu' : 'Abrir menu');
+    });
+    document.querySelectorAll('.mobile-link').forEach(el => {
+      el.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileBtn.setAttribute('aria-label', 'Abrir menu');
+      });
+    });
+
+    // Scroll Reveal (IntersectionObserver)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Simulador Tributário 2027
+    const simInput = document.getElementById('simInput');
+    const simSlider = document.getElementById('simSlider');
+    const catBtns = document.querySelectorAll('.cat-btn');
+
+    const rates = {
+      geral: { atual: 0.0865, cbs: 0.009, ibs: 0.001, iss: 0.03 },
+      tech:  { atual: 0.0665, cbs: 0.009, ibs: 0.001, iss: 0.02 },
+      saude: { atual: 0.0565, cbs: 0.006, ibs: 0.001, iss: 0.02 },
+      obra:  { atual: 0.0765, cbs: 0.009, ibs: 0.001, iss: 0.025 },
+    };
+    let currentCat = 'geral';
+
+    const fmtBRL = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const fmtPct = (n) => (n * 100).toFixed(2).replace('.', ',') + '%';
+
+    function calcSim() {
+      const val = Math.min(100000, Math.max(0, parseFloat(simInput.value) || 0));
+      simSlider.value = val;
+      const r = rates[currentCat];
+
+      const atualTrib = val * r.atual;
+      const atualLiq = val - atualTrib;
+
+      const cbsVal = val * r.cbs;
+      const ibsVal = val * r.ibs;
+      const issVal = val * r.iss;
+      const projTrib = cbsVal + ibsVal + issVal;
+      const projLiq = val - projTrib;
+      const projAliq = r.cbs + r.ibs + r.iss;
+
+      document.getElementById('atualAliq').textContent = fmtPct(r.atual);
+      document.getElementById('atualTrib').textContent = fmtBRL(atualTrib);
+      document.getElementById('atualLiq').textContent = fmtBRL(atualLiq);
+
+      document.getElementById('projAliq').textContent = fmtPct(projAliq);
+      document.getElementById('projTrib').textContent = fmtBRL(projTrib);
+      document.getElementById('projLiq').textContent = fmtBRL(projLiq);
+
+      const liqPct = (1 - projAliq) * 100;
+      document.getElementById('diffLabel').textContent = `${liqPct.toFixed(1).replace('.', ',')}% líquido`;
+      document.getElementById('barLiq').style.width = `${liqPct}%`;
+      document.getElementById('barCbs').style.width = `${r.cbs * 100}%`;
+      document.getElementById('barIbs').style.width = `${r.ibs * 100}%`;
+      document.getElementById('barIss').style.width = `${r.iss * 100}%`;
+    }
+
+    simInput.addEventListener('input', calcSim);
+    simSlider.addEventListener('input', () => {
+      simInput.value = simSlider.value;
+      calcSim();
+    });
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCat = btn.dataset.cat;
+        catBtns.forEach(b => {
+          b.classList.remove('bg-white', 'text-obsidian-950', 'font-semibold');
+          b.classList.add('bg-white/5', 'text-slate-300', 'font-medium');
+        });
+        btn.classList.add('bg-white', 'text-obsidian-950', 'font-semibold');
+        btn.classList.remove('bg-white/5', 'text-slate-300', 'font-medium');
+        calcSim();
+      });
+    });
+    calcSim();
+
+    // Toggle Planos
+    const tMensal = document.getElementById('toggleMensal');
+    const tAnual = document.getElementById('toggleAnual');
+    const prices = document.querySelectorAll('.price-num');
+
+    tMensal.addEventListener('click', () => {
+      tMensal.classList.add('bg-white', 'text-slate-950', 'shadow-sm');
+      tMensal.classList.remove('text-slate-600');
+      tAnual.classList.remove('bg-white', 'text-slate-950', 'shadow-sm');
+      tAnual.classList.add('text-slate-600');
+      prices.forEach(p => p.textContent = p.dataset.m);
+    });
+    tAnual.addEventListener('click', () => {
+      tAnual.classList.add('bg-white', 'text-slate-950', 'shadow-sm');
+      tAnual.classList.remove('text-slate-600');
+      tMensal.classList.remove('bg-white', 'text-slate-950', 'shadow-sm');
+      tMensal.classList.add('text-slate-600');
+      prices.forEach(p => p.textContent = p.dataset.a);
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        document.querySelectorAll('.faq-item').forEach(i => i.setAttribute('data-open', 'false'));
+        if (!isOpen) item.setAttribute('data-open', 'true');
+      });
+    });
+
+    // Modal
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalContext = document.getElementById('modalContext');
+    const modalFormBox = document.getElementById('modalFormBox');
+    const modalSuccessBox = document.getElementById('modalSuccessBox');
+    const leadForm = document.getElementById('leadForm');
+
+    function openModal(ctx) {
+      modalContext.textContent = ctx;
+      modalFormBox.classList.remove('hidden');
+      modalSuccessBox.classList.add('hidden');
+      modalOverlay.classList.remove('hidden');
+      modalOverlay.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modalOverlay.classList.add('hidden');
+      modalOverlay.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    leadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      modalFormBox.classList.add('hidden');
+      modalSuccessBox.classList.remove('hidden');
+      leadForm.reset();
+    });
+  </script>
+</body>
+</html>
