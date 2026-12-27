@@ -196,7 +196,7 @@
     <div class="max-w-6xl mx-auto nav-glass rounded-2xl sm:rounded-full px-4 sm:px-6 h-16 flex items-center justify-between">
       <!-- Logo Emit -->
       <a href="#" aria-label="Hemit Soluções — início" class="flex items-center shrink-0">
-        <img src="./logo-emit2.png" alt="Hemit Soluções" class="block h-8 w-auto max-w-[120px] object-contain" />
+        <img src="assets/logo-emit2.png" alt="Hemit Soluções" class="block h-8 w-auto max-w-[120px] object-contain" />
       </a>
 
       <!-- Links Desktop -->
@@ -647,17 +647,17 @@
                   <input
                     id="simInput"
                     type="number"
-                    min="1000"
+                    min="100"
                     max="100000"
-                    step="500"
+                    step="any"
                     value="15000"
                     class="w-28 text-right bg-transparent border-b border-white/20 focus:border-cobalt-500 focus:outline-none tabular-nums"
                   />
                 </div>
               </div>
-              <input id="simSlider" type="range" min="1000" max="100000" step="500" value="15000" class="h2-slider" />
+              <input id="simSlider" type="range" min="100" max="100000" step="100" value="15000" class="h2-slider" />
               <div class="flex justify-between text-[10px] text-slate-500 tabular-nums mt-1.5">
-                <span>R$ 1.000</span>
+                <span>R$ 100</span>
                 <span>R$ 50.000</span>
                 <span>R$ 100.000</span>
               </div>
@@ -1095,8 +1095,10 @@
     const fmtBRL = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     const fmtPct = (n) => (n * 100).toFixed(2).replace('.', ',') + '%';
 
-    function calcSim() {
-      const val = Math.min(100000, Math.max(0, parseFloat(simInput.value) || 0));
+    function calcSim(normalizeInput = false) {
+      const parsedValue = Number(simInput.value);
+      const val = Math.min(100000, Math.max(100, Number.isFinite(parsedValue) && simInput.value.trim() !== '' ? parsedValue : 100));
+      if (normalizeInput) simInput.value = val;
       simSlider.value = val;
       const r = rates[currentCat];
 
@@ -1126,7 +1128,10 @@
       document.getElementById('barIss').style.width = `${r.iss * 100}%`;
     }
 
-    simInput.addEventListener('input', calcSim);
+    simInput.addEventListener('input', () => {
+      if (simInput.value.trim() !== '') calcSim();
+    });
+    simInput.addEventListener('blur', () => calcSim(true));
     simSlider.addEventListener('input', () => {
       simInput.value = simSlider.value;
       calcSim();
